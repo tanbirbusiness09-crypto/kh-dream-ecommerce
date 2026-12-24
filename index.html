@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KH DREAM — Online Shopping in Saudi Arabia</title>
+<meta name="description" content="KH DREAM online store demo — fashion, electronics, home, beauty, sports and grocery. Order easily on WhatsApp.">
+<meta property="og:title" content="KH DREAM Store"><meta property="og:description" content="Shop fashion, electronics, home, beauty, sports & grocery.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,'Hind Siliguri',sans-serif;background:#f5f7fc;color:#172653}
+.bn{font-family:'Hind Siliguri',Inter,sans-serif}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.top{background:#0d1b3e;color:#fff;text-align:center;padding:8px;font-size:13px}.top b{color:#ffb3ba}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 24px rgba(23,38,83,.1)}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo span{color:#ed1c2e}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#7a86a8}
+.search{flex:1;display:flex;border:2px solid #172653;border-radius:999px;overflow:hidden}.search input{flex:1;border:0;padding:11px 16px;font-size:15px;outline:0}.search button{background:#ed1c2e;color:#fff;border:0;padding:0 22px;font-weight:700}
+.iconbtn{position:relative;background:#eef2fb;border:0;border-radius:999px;padding:10px 14px;font-weight:700;color:#172653}
+.badge{position:absolute;top:-6px;right:-4px;background:#ed1c2e;color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.catsbar{background:#172653}.catsbar div{max-width:1240px;margin:auto;display:flex;gap:6px;overflow:auto;padding:8px 18px}
+.catsbar button{background:transparent;color:#dbe4ff;border:0;padding:7px 13px;border-radius:999px;white-space:nowrap;font-weight:600}.catsbar button.on{background:#ed1c2e;color:#fff}
+.hero{background:linear-gradient(100deg,rgba(13,27,62,.94) 30%,rgba(23,38,83,.55)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800&q=80&auto=format&fit=crop') center/cover;color:#fff}
+.hero div{max-width:1240px;margin:auto;padding:64px 18px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;max-width:640px}.hero h1 span{color:#ff4757}
+.hero p{margin:16px 0 24px;color:#dbe4ff;font-size:18px;max-width:560px}.cta{background:#ed1c2e;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chips span{background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;font-size:13px}
+.wrap{max-width:1240px;margin:auto;padding:34px 18px}h2{font-size:28px;margin-bottom:6px}.sub{color:#68779e;margin-bottom:20px}
+.catgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.cat{background:#fff;border-radius:18px;padding:20px 10px;text-align:center;box-shadow:0 6px 20px rgba(23,38,83,.07);border:0;font-weight:700;color:#172653}
+.cat i{font-size:34px;display:block;margin-bottom:8px;font-style:normal}.cat:hover{transform:translateY(-3px)}
+.flash{background:linear-gradient(90deg,#ed1c2e,#ff6b35);border-radius:20px;color:#fff;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.flash b{font-size:24px}.timer{background:#fff;color:#ed1c2e;font-weight:900;padding:10px 16px;border-radius:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.toolbar select{padding:11px;border-radius:12px;border:1px solid #ccd6ee;background:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(23,38,83,.08);display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:cover;cursor:pointer}.card .b{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tag{font-size:11px;font-weight:800;color:#ed1c2e;letter-spacing:1px;text-transform:uppercase}.card h3{font-size:16px;line-height:1.35;cursor:pointer}
+.stars{color:#f5a623;font-size:13px}.price{font-size:20px;font-weight:900}.old{color:#98a4c2;text-decoration:line-through;font-size:14px;margin-left:6px}
+.row{display:flex;gap:8px;margin-top:auto}.add{flex:1;background:#172653;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800}.add:hover{background:#ed1c2e}
+.heart{background:#ffeef0;border:0;border-radius:12px;padding:0 14px;font-size:18px}.heart.on{background:#ed1c2e;color:#fff}
+.demo{display:inline-block;background:#fff3cd;color:#8a6d00;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.overlay{position:fixed;inset:0;background:rgba(10,18,40,.6);z-index:80;display:none}.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}.drawer header{padding:18px;display:flex;justify-content:space-between;align-items:center;box-shadow:none;border-bottom:1px solid #e6ebf7}
+.x{background:#eef2fb;border:0;border-radius:999px;width:36px;height:36px;font-size:17px}.items{flex:1;overflow:auto;padding:16px}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef2fb}.ci img{width:66px;height:66px;object-fit:cover;border-radius:12px}
+.qty{display:flex;gap:8px;align-items:center;margin-top:6px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid #ccd6ee;background:#fff;font-weight:800}
+.foot{padding:18px;border-top:1px solid #e6ebf7}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin-bottom:12px}
+.wa{width:100%;background:#22c55e;color:#fff;border:0;border-radius:14px;padding:15px;font-weight:900;font-size:16px}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(10,18,40,.65);padding:14px}.modal.open{display:grid}
+.box{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.detail{display:grid;grid-template-columns:1fr 1fr}.detail img{width:100%;height:100%;min-height:340px;object-fit:cover}.detail .b{padding:28px}
+.form{padding:28px;max-width:520px}.form input,.form textarea{width:100%;padding:13px;border:1px solid #ccd6ee;border-radius:12px;margin:7px 0 14px;font-family:inherit}
+footer{background:#0d1b3e;color:#c9d4f2;margin-top:30px}.wave{display:block;width:100%}.fgrid{max-width:1240px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;padding:20px 18px 40px}
+footer h4{color:#fff;margin-bottom:12px}footer li{list-style:none;margin:8px 0}.copy{text-align:center;padding:16px;border-top:1px solid #24366b;font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#172653;color:#fff;padding:13px 22px;border-radius:999px;z-index:120;transition:.3s;font-weight:700}.toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:#68779e;padding:40px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.catgrid{grid-template-columns:repeat(3,1fr)}.fgrid{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr}.detail img{min-height:240px;max-height:300px}}
+@media(max-width:560px){.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.grid{gap:12px}.card img{height:140px}.hero div{padding:42px 18px}}
+</style></head><body>
+<div class="top" id="topbar"></div>
+<header><div class="nav">
+<a class="logo" href="#" onclick="goHome(event)">KH <span>DREAM</span><small>ONLINE STORE</small></a>
+<div class="search"><input id="q" oninput="render()"><button onclick="render();scrollShop()" id="searchBtn"></button></div>
+<button class="iconbtn" onclick="toggleLang()" id="langBtn">বাংলা</button>
+<button class="iconbtn" onclick="showWish()">♡<span class="badge" id="wishN">0</span></button>
+<button class="iconbtn" onclick="openCart()">🛒<span class="badge" id="cartN">0</span></button>
+</div><nav class="catsbar"><div id="catBar"></div></nav></header>
+
+<section class="hero"><div>
+<h1 id="heroT"></h1><p id="heroP"></p>
+<button class="cta" onclick="scrollShop()" id="heroBtn"></button>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<main class="wrap">
+<h2 id="catT"></h2><p class="sub" id="catS"></p><div class="catgrid" id="catGrid"></div>
+<div style="height:30px"></div>
+<div class="flash"><div><b id="flashT"></b><div id="flashS"></div></div><div class="timer" id="timer">--:--:--</div></div>
+<div style="height:30px"></div>
+<h2 id="shopT"></h2><p class="sub" id="shopS"></p>
+<div class="toolbar">
+<select id="sort" onchange="render()"></select>
+<span id="count" style="color:#68779e;font-weight:600"></span>
+</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none"></div>
+</main>
+
+<footer>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,35 C960,70 1200,10 1440,45 L1440,70 L0,70 Z" fill="#0d1b3e"/></svg>
+<div class="fgrid">
+<div><div class="logo" style="color:#fff">KH <span>DREAM</span></div><p id="footP" style="margin-top:12px;line-height:1.7"></p><p style="margin-top:10px">DREAM • TRUST • SUCCESS</p></div>
+<div><h4 id="fShop"></h4><ul id="fCats"></ul></div>
+<div><h4 id="fHelp"></h4><ul id="fHelpL"></ul></div>
+<div><h4 id="fContact"></h4><ul><li>📍 Riyadh | Jeddah | Jubail</li><li>💬 WhatsApp: +966 57 303 0940</li><li>✉️ info@khdreamservices.com</li></ul></div>
+</div><div class="copy">© 2026 KH DREAM SERVICES LTD — <span id="demoNote"></span></div>
+</footer>
+
+<div class="overlay" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer"><header><h3 id="cartT"></h3><button class="x" onclick="closeAll()">✕</button></header>
+<div class="items" id="cartItems"></div>
+<div class="foot"><div class="total"><span id="totalL"></span><span id="totalV">0 SAR</span></div>
+<button class="wa" onclick="openCheckout()" id="checkoutBtn"></button></div></aside>
+
+<div class="modal" id="detailM"><div class="box"><button class="x" style="position:absolute;right:14px;top:14px;z-index:2" onclick="closeModal('detailM')">✕</button><div id="detailBody"></div></div></div>
+<div class="modal" id="checkoutM"><div class="box form"><button class="x" style="position:absolute;right:14px;top:14px" onclick="closeModal('checkoutM')">✕</button>
+<h2 id="coT"></h2><p class="sub" id="coS"></p>
+<label id="lName"></label><input id="cName"><label id="lPhone"></label><input id="cPhone" inputmode="tel">
+<label id="lAddr"></label><textarea id="cAddr" rows="3"></textarea>
+<div class="total"><span id="coTotalL"></span><span id="coTotalV"></span></div>
+<button class="wa" onclick="placeOrder()" id="orderBtn"></button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='966573030940';
+const U=id=>`https://images.unsplash.com/photo-${id}?w=800&q=80&auto=format&fit=crop`;
+const CATS=[
+{id:'all',icon:'🛍️',en:'All Products',bn:'সব পণ্য'},
+{id:'fashion',icon:'👕',en:'Fashion',bn:'ফ্যাশন'},
+{id:'electronics',icon:'🎧',en:'Electronics',bn:'ইলেকট্রনিক্স'},
+{id:'home',icon:'🏠',en:'Home & Living',bn:'হোম ও লিভিং'},
+{id:'beauty',icon:'💄',en:'Beauty',bn:'বিউটি'},
+{id:'sports',icon:'🏃',en:'Sports',bn:'স্পোর্টস'},
+{id:'grocery',icon:'🛒',en:'Grocery',bn:'গ্রোসারি'}];
+const P=[
+[1,'fashion','Premium Cotton T-Shirt','প্রিমিয়াম কটন টি-শার্ট',49,79,'1521572163474-6864f9cf17ab',4.8],
+[2,'fashion','Stylish Winter Jacket','স্টাইলিশ শীতের জ্যাকেট',189,259,'1591047139829-d91aecb6caea',4.9],
+[3,'fashion','Running Sneakers','রানিং স্নিকার্স',229,329,'1542291026-7eec264c27ff',4.9],
+[4,'fashion','Leather Backpack','লেদার ব্যাকপ্যাক',159,219,'1553062407-98eeb64c6a62',4.7],
+[5,'fashion','Classic Sunglasses','ক্লাসিক সানগ্লাস',79,129,'1572635196237-14b3f281503f',4.6],
+[6,'fashion','Luxury Wrist Watch','লাক্সারি হাতঘড়ি',349,499,'1523275335684-37898b6baf30',5.0],
+[7,'electronics','Wireless Headphones','ওয়্যারলেস হেডফোন',199,299,'1505740420928-5e560c06d30e',4.9],
+[8,'electronics','Smart Watch Series X','স্মার্ট ওয়াচ সিরিজ X',299,449,'1546868871-7041f2a55e12',4.8],
+[9,'electronics','Bluetooth Speaker','ব্লুটুথ স্পিকার',129,189,'1608043152269-423dbba4e7e1',4.7],
+[10,'electronics','Noise-Cancel Earbuds','নয়েজ-ক্যানসেল ইয়ারবাডস',149,229,'1590658268037-6bf12165a8df',4.8],
+[11,'home','Modern Table Lamp','মডার্ন টেবিল ল্যাম্প',89,139,'1507473885765-e6ed057f782c',4.6],
+[12,'home','Comfort Armchair','আরামদায়ক আর্মচেয়ার',549,749,'1592078615290-033ee584e267',4.9],
+[13,'home','Ceramic Dinner Set','সিরামিক ডিনার সেট',179,249,'1603199506016-b9a594b593c0',4.7],
+[14,'home','Aroma Diffuser','অ্যারোমা ডিফিউজার',69,109,'1608571423902-eed4a5ad8108',4.5],
+[15,'beauty','Vitamin C Face Serum','ভিটামিন C ফেস সিরাম',59,89,'1620916566398-39f1143ab7be',4.8],
+[16,'beauty','Luxury Perfume 100ml','লাক্সারি পারফিউম ১০০মিলি',149,219,'1541643600914-78b084683601',4.9],
+[17,'beauty','Makeup Essentials Kit','মেকআপ এসেনশিয়ালস কিট',119,179,'1596462502278-27bfdc403348',4.7],
+[18,'beauty','Gentle Skin Cleanser','জেন্টল স্কিন ক্লিনজার',39,59,'1556228720-195a672e8a03',4.6],
+[19,'sports','Pro Yoga Mat','প্রো যোগা ম্যাট',79,119,'1601925260368-ae2f83cf8b7f',4.7],
+[20,'sports','Adjustable Dumbbell Set','অ্যাডজাস্টেবল ডাম্বেল সেট',249,349,'1638536532686-d610adfc8e5c',4.8],
+[21,'sports','Sports Water Bottle','স্পোর্টস পানির বোতল',35,55,'1602143407151-7111542de6e8',4.6],
+[22,'grocery','Organic Honey 500g','অর্গানিক মধু ৫০০গ্রাম',45,65,'1587049352846-4a222e784d38',4.9],
+[23,'grocery','Premium Dates 1kg','প্রিমিয়াম খেজুর ১কেজি',55,80,'1542838132-92c53300491e',4.8],
+[24,'grocery','Fresh Fruit Basket','তাজা ফলের ঝুড়ি',99,139,'1610832958506-aa56368176cf',4.7]
+].map(a=>({id:a[0],cat:a[1],en:a[2],bn:a[3],price:a[4],old:a[5],img:U(a[6]),rate:a[7]}));
+const T={
+en:{top:'🎉 Grand Opening Offer — up to <b>40% OFF</b> demo products',search:'Search',ph:'Search products…',hero:'Everything You Love, <span>One Store.</span>',heroP:'Fashion, electronics, home, beauty, sports and grocery — quality products at honest prices, delivered across Saudi Arabia.',heroBtn:'Shop Now →',chips:['🚚 Fast Delivery','💵 Cash on Delivery','↩️ Easy Return','🛡️ Trusted Quality'],catT:'Shop by Category',catS:'Choose a category and find your favourite products.',flashT:'⚡ Flash Sale',flashS:'Limited time demo offers — grab your favourites before they are gone!',shopT:'Our Products',shopS:'Demo products shown for design preview. Real products will be added soon.',sort:['Featured','Price: Low to High','Price: High to Low','Top Rated'],count:n=>n+' products',add:'Add to Cart',demo:'DEMO',empty:'No products found. Try another search.',cartT:'Your Cart',total:'Total',checkout:'Checkout →',cartEmpty:'Your cart is empty.',added:'Added to cart ✓',wishEmpty:'Your wishlist is empty. Tap ♡ on a product.',wishT:'Wishlist',coT:'Checkout',coS:'Fill in your details — your order will be sent to us on WhatsApp.',lName:'Your Name',lPhone:'Phone / WhatsApp Number',lAddr:'Delivery Address',order:'Place Order on WhatsApp',need:'Please fill name, phone and address.',footP:'KH DREAM online store — quality products for everyone in Saudi Arabia, with honest prices and friendly service.',fShop:'Shop',fHelp:'Help',help:['Delivery Information','Return Policy','Payment Options','Contact Us'],fContact:'Contact',demoNote:'Demo store — products and prices are samples.',desc:'Premium quality demo product from KH DREAM store. Carefully selected, honestly priced and delivered to your door anywhere in Saudi Arabia. Cash on delivery available.',buy:'Buy Now',inStock:'✓ In Stock — ready to deliver'},
+bn:{top:'🎉 গ্র্যান্ড ওপেনিং অফার — demo পণ্যে <b>৪০% পর্যন্ত ছাড়</b>',search:'খুঁজুন',ph:'পণ্য খুঁজুন…',hero:'পছন্দের সবকিছু, <span>এক দোকানে।</span>',heroP:'ফ্যাশন, ইলেকট্রনিক্স, হোম, বিউটি, স্পোর্টস আর গ্রোসারি — সঠিক দামে মানসম্মত পণ্য, সারা সৌদি আরবে ডেলিভারি।',heroBtn:'এখনই কিনুন →',chips:['🚚 দ্রুত ডেলিভারি','💵 ক্যাশ অন ডেলিভারি','↩️ সহজ রিটার্ন','🛡️ বিশ্বস্ত মান'],catT:'ক্যাটাগরি অনুযায়ী কিনুন',catS:'একটা ক্যাটাগরি বেছে নিন আর পছন্দের পণ্য খুঁজে নিন।',flashT:'⚡ ফ্ল্যাশ সেল',flashS:'সীমিত সময়ের demo অফার — শেষ হওয়ার আগেই পছন্দেরটা নিয়ে নিন!',shopT:'আমাদের পণ্য',shopS:'ডিজাইন দেখানোর জন্য demo পণ্য। আসল পণ্য শীঘ্রই যোগ হবে।',sort:['সাজানো','দাম: কম থেকে বেশি','দাম: বেশি থেকে কম','সেরা রেটিং'],count:n=>n+'টি পণ্য',add:'কার্টে যোগ করুন',demo:'DEMO',empty:'কোনো পণ্য পাওয়া যায়নি। অন্য কিছু খুঁজুন।',cartT:'আপনার কার্ট',total:'মোট',checkout:'চেকআউট →',cartEmpty:'আপনার কার্ট খালি।',added:'কার্টে যোগ হয়েছে ✓',wishEmpty:'উইশলিস্ট খালি। পণ্যে ♡ চাপুন।',wishT:'উইশলিস্ট',coT:'চেকআউট',coS:'তথ্য দিন — আপনার অর্ডার WhatsApp-এ আমাদের কাছে যাবে।',lName:'আপনার নাম',lPhone:'ফোন / WhatsApp নম্বর',lAddr:'ডেলিভারির ঠিকানা',order:'WhatsApp-এ অর্ডার করুন',need:'নাম, ফোন আর ঠিকানা দিন।',footP:'KH DREAM অনলাইন স্টোর — সৌদি আরবের সবার জন্য মানসম্মত পণ্য, সঠিক দাম আর বন্ধুসুলভ সেবা।',fShop:'কিনুন',fHelp:'সাহায্য',help:['ডেলিভারির তথ্য','রিটার্ন পলিসি','পেমেন্ট অপশন','যোগাযোগ'],fContact:'যোগাযোগ',demoNote:'Demo স্টোর — পণ্য ও দাম নমুনা মাত্র।',desc:'KH DREAM স্টোরের প্রিমিয়াম মানের demo পণ্য। যত্নে বাছাই করা, সঠিক দাম, সৌদি আরবের যেকোনো জায়গায় আপনার দরজায় ডেলিভারি। ক্যাশ অন ডেলিভারি আছে।',buy:'এখনই কিনুন',inStock:'✓ স্টকে আছে — ডেলিভারির জন্য প্রস্তুত'}};
+let lang=localStorage.getItem('kh-lang')||'en',cat='all',wishOnly=false;
+let cart=JSON.parse(localStorage.getItem('kh-cart')||'{}'),wish=JSON.parse(localStorage.getItem('kh-wish')||'[]');
+const $=id=>document.getElementById(id),t=()=>T[lang],name=p=>lang==='bn'?p.bn:p.en,catName=c=>lang==='bn'?c.bn:c.en;
+function save(){localStorage.setItem('kh-cart',JSON.stringify(cart));localStorage.setItem('kh-wish',JSON.stringify(wish));localStorage.setItem('kh-lang',lang)}
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function applyLang(){document.documentElement.lang=lang==='bn'?'bn':'en';document.body.classList.toggle('bn',lang==='bn');
+$('topbar').innerHTML=t().top;$('q').placeholder=t().ph;$('searchBtn').textContent=t().search;$('langBtn').textContent=lang==='bn'?'English':'বাংলা';
+$('heroT').innerHTML=t().hero;$('heroP').textContent=t().heroP;$('heroBtn').textContent=t().heroBtn;
+$('chips').innerHTML=t().chips.map(c=>`<span>${c}</span>`).join('');
+$('catT').textContent=t().catT;$('catS').textContent=t().catS;$('flashT').textContent=t().flashT;$('flashS').textContent=t().flashS;
+$('shopT').textContent=t().shopT;$('shopS').textContent=t().shopS;
+$('sort').innerHTML=t().sort.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+$('cartT').textContent=t().cartT;$('totalL').textContent=t().total;$('checkoutBtn').textContent=t().checkout;
+$('coT').textContent=t().coT;$('coS').textContent=t().coS;$('lName').textContent=t().lName;$('lPhone').textContent=t().lPhone;$('lAddr').textContent=t().lAddr;
+$('coTotalL').textContent=t().total;$('orderBtn').textContent=t().order;
+$('footP').textContent=t().footP;$('fShop').textContent=t().fShop;$('fHelp').textContent=t().fHelp;$('fContact').textContent=t().fContact;$('demoNote').textContent=t().demoNote;
+$('fHelpL').innerHTML=t().help.map(h=>`<li>${h}</li>`).join('');
+$('catBar').innerHTML=CATS.map(c=>`<button class="${cat===c.id&&!wishOnly?'on':''}" onclick="setCat('${c.id}')">${c.icon} ${catName(c)}</button>`).join('');
+$('catGrid').innerHTML=CATS.slice(1).map(c=>`<button class="cat" onclick="setCat('${c.id}');scrollShop()"><i>${c.icon}</i>${catName(c)}</button>`).join('');
+$('fCats').innerHTML=CATS.slice(1).map(c=>`<li><a href="#" onclick="setCat('${c.id}');scrollShop();return false">${catName(c)}</a></li>`).join('');}
+function render(){applyLang();let q=$('q').value.trim().toLowerCase();
+let list=P.filter(p=>(cat==='all'||p.cat===cat)&&(!wishOnly||wish.includes(p.id))&&(!q||p.en.toLowerCase().includes(q)||p.bn.includes(q)));
+let s=+$('sort').value;if(s===1)list.sort((a,b)=>a.price-b.price);if(s===2)list.sort((a,b)=>b.price-a.price);if(s===3)list.sort((a,b)=>b.rate-a.rate);
+$('count').textContent=t().count(list.length);$('empty').style.display=list.length?'none':'block';$('empty').textContent=wishOnly?t().wishEmpty:t().empty;
+$('grid').innerHTML=list.map(p=>`<article class="card"><img src="${p.img}" alt="${name(p)}" loading="lazy" onclick="detail(${p.id})">
+<div class="b"><span class="tag">${catName(CATS.find(c=>c.id===p.cat))}</span>
+<h3 onclick="detail(${p.id})">${name(p)}</h3><div class="stars">★★★★★ ${p.rate}</div>
+<div><span class="price">${p.price} SAR</span><span class="old">${p.old} SAR</span> <span class="demo">${t().demo}</span></div>
+<div class="row"><button class="add" onclick="addCart(${p.id})">${t().add}</button>
+<button class="heart ${wish.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" aria-label="wishlist">♡</button></div></div></article>`).join('');
+updateBadges()}
+function updateBadges(){$('cartN').textContent=Object.values(cart).reduce((a,b)=>a+b,0);$('wishN').textContent=wish.length}
+function setCat(c){cat=c;wishOnly=false;render()}
+function showWish(){wishOnly=true;cat='all';render();scrollShop();toast(t().wishT)}
+function scrollShop(){$('shopT').scrollIntoView({behavior:'smooth'})}
+function goHome(e){e.preventDefault();cat='all';wishOnly=false;$('q').value='';render();window.scrollTo({top:0,behavior:'smooth'})}
+function toggleLang(){lang=lang==='bn'?'en':'bn';save();render();renderCart()}
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render()}
+function addCart(id){cart[id]=(cart[id]||0)+1;save();updateBadges();renderCart();toast(t().added)}
+function detail(id){const p=P.find(x=>x.id===id);
+$('detailBody').innerHTML=`<div class="detail"><img src="${p.img}" alt="${name(p)}"><div class="b">
+<span class="tag">${catName(CATS.find(c=>c.id===p.cat))}</span><h2 style="margin:8px 0">${name(p)}</h2>
+<div class="stars">★★★★★ ${p.rate}</div><p style="margin:14px 0;line-height:1.7;color:#4a5980">${t().desc}</p>
+<p style="color:#16a34a;font-weight:700">${t().inStock}</p>
+<div style="margin:16px 0"><span class="price" style="font-size:30px">${p.price} SAR</span><span class="old">${p.old} SAR</span> <span class="demo">${t().demo}</span></div>
+<div class="row"><button class="add" onclick="addCart(${p.id})">${t().add}</button>
+<button class="add" style="background:#ed1c2e" onclick="addCart(${p.id});closeModal('detailM');openCart()">${t().buy}</button>
+<button class="heart ${wish.includes(p.id)?'on':''}" onclick="toggleWish(${p.id});detail(${p.id})">♡</button></div>
+</div></div>`;$('detailM').classList.add('open')}
+function cartList(){return Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q})).filter(x=>x.p)}
+function cartTotal(){return cartList().reduce((s,x)=>s+x.p.price*x.q,0)}
+function renderCart(){const L=cartList();
+$('cartItems').innerHTML=L.length?L.map(({p,q})=>`<div class="ci"><img src="${p.img}"><div style="flex:1">
+<b>${name(p)}</b><div>${p.price} SAR</div><div class="qty"><button onclick="chg(${p.id},-1)">−</button><b>${q}</b><button onclick="chg(${p.id},1)">+</button>
+<button onclick="chg(${p.id},-999)" style="width:auto;padding:0 8px">🗑</button></div></div><b>${p.price*q} SAR</b></div>`).join('')
+:`<div class="empty">${t().cartEmpty}</div>`;
+$('totalV').textContent=cartTotal()+' SAR';$('coTotalV').textContent=cartTotal()+' SAR';updateBadges()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function openCart(){renderCart();$('drawer').classList.add('open');$('ov').classList.add('open')}
+function closeAll(){$('drawer').classList.remove('open');$('ov').classList.remove('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function openCheckout(){if(!cartList().length){toast(t().cartEmpty);return}closeAll();renderCart();$('checkoutM').classList.add('open')}
+function placeOrder(){const n=$('cName').value.trim(),ph=$('cPhone').value.trim(),a=$('cAddr').value.trim();
+if(!n||!ph||!a){toast(t().need);return}
+const lines=cartList().map(({p,q})=>`• ${p.en} x${q} = ${p.price*q} SAR`).join('\n');
+const msg=`🛍️ New Order — KH DREAM Store (Demo)\n\n${lines}\n\nTotal: ${cartTotal()} SAR\n\nName: ${n}\nPhone: ${ph}\nAddress: ${a}`;
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+setInterval(()=>{const end=new Date();end.setHours(23,59,59,999);let d=Math.max(0,end-Date.now());
+const h=String(Math.floor(d/3.6e6)).padStart(2,'0'),m=String(Math.floor(d/6e4)%60).padStart(2,'0'),s=String(Math.floor(d/1e3)%60).padStart(2,'0');
+$('timer').textContent=`⏰ ${h}:${m}:${s}`},1000);
+render();renderCart();
+</script></body></html>
